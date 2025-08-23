@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import MealItem from './MealItem'
 
 const Meals = () => {
 
@@ -9,7 +10,7 @@ const Meals = () => {
        
         
     const fetchMeals = async ()=>{
-        const response = await fetch('http://localhost:3000/meals')
+        const response = await fetch('http://localhost:3000/meals/')
 
         if(!response.ok){
             
@@ -25,7 +26,10 @@ const Meals = () => {
   return (
     <ul id='meals'>
         
-        {loadedMeals.map(meal => <li key={meal.id}>{meal.name}</li>)}
+        {loadedMeals.map(meal => 
+
+          <MealItem key={meal.id} meal={meal}/>
+        )}
     </ul>
   )
 }

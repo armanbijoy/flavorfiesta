@@ -1,6 +1,19 @@
-import React from 'react'
+import React, { useContext } from 'react'
 import logoImg from '../assets/logo.jpg'
+import Button from '../UI/Button'
+import CartContext from '../store/CartContext'
+import UserProgressContext from '../store/UserProgressContext'
 const Header = () => {
+   const cartCtx = useContext(CartContext)
+    const userProgressCtx = useContext(UserProgressContext)
+
+   const totalCartLength = cartCtx.items.reduce((totalNumberofItems, item)=>{
+      return totalNumberofItems + item.quantity 
+   },0)
+
+   const handleShowCart = ()=>{
+      userProgressCtx.showCart()
+   }
   return (
      <header id='main-header' alt='A Resturent'>
         
@@ -10,7 +23,7 @@ const Header = () => {
         </div>
 
         <nav>
-            <button>Cart (0)</button>
+           <Button textOnly onClick={handleShowCart}>Cart({totalCartLength})</Button>
         </nav>
      </header>
   )
